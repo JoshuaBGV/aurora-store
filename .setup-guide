@@ -1,0 +1,236 @@
+# 🌸 Aurora: Tesoros Artesanales - Configuración
+
+## Checklist Rápido de Instalación
+
+### 1️⃣ XAMPP - Iniciar Servicios
+```bash
+# Windows: Abre XAMPP Control Panel
+# Linux/Mac: Ejecuta en terminal
+sudo /Applications/XAMPP/xamppfiles/bin/apachectl start
+sudo /Applications/XAMPP/xamppfiles/bin/mysqld_safe &
+```
+
+### 2️⃣ Copiar Archivos
+```bash
+# Copia todo a:
+C:\xampp\htdocs\aurora-ecommerce\    (Windows)
+/var/www/html/aurora-ecommerce       (Linux)
+/Applications/XAMPP/xamppfiles/htdocs/aurora-ecommerce (Mac)
+```
+
+### 3️⃣ Base de Datos - Importar SQL
+```bash
+# Abre phpMyAdmin: http://localhost/phpmyadmin
+
+# Opción 1: GUI
+1. Crear BD: aurora_ecommerce
+2. Ir a Importar
+3. Seleccionar database.sql
+4. Ejecutar
+
+# Opción 2: Terminal
+mysql -u root < database.sql
+```
+
+### 4️⃣ Acceder a la App
+```
+http://localhost/aurora-ecommerce/index.php
+```
+
+---
+
+## 🔧 Credenciales por Defecto (XAMPP)
+
+| Campo | Valor |
+|-------|-------|
+| Host | localhost |
+| Usuario | root |
+| Contraseña | (vacía) |
+| Puerto MySQL | 3306 |
+| BD | aurora_ecommerce |
+
+**Si tu XAMPP tiene contraseña, edita:**
+```php
+// config/conexion.php
+define('DB_PASS', 'tu_contraseña_aqui');
+```
+
+---
+
+## 📂 Estructura Esperada
+
+```
+aurora-ecommerce/
+│
+├── index.php                    ← Página principal
+├── database.sql                 ← Script BD
+├── README.md                    ← Este archivo
+│
+├── config/
+│   └── conexion.php            ← Conexión a MySQL
+│
+├── api/
+│   ├── get_products.php        ← API productos
+│   └── create_order.php        ← API órdenes
+│
+├── css/
+│   └── styles.css              ← Estilos completos
+│
+└── js/
+    └── app.js                  ← Lógica frontend
+```
+
+---
+
+## ✅ Verificar Instalación
+
+1. **Conectividad Base de Datos**
+   ```
+   http://localhost/aurora-ecommerce/api/get_products.php
+   → Deberías ver JSON de productos
+   ```
+
+2. **Página Principal Carga**
+   ```
+   http://localhost/aurora-ecommerce/
+   → Deberías ver navbar + hero + categorías
+   ```
+
+3. **Carrito Funciona**
+   ```
+   Abre DevTools (F12) → Application → Local Storage
+   → Verifica que haya "aurora_cart"
+   ```
+
+4. **phpMyAdmin Conectado**
+   ```
+   http://localhost/phpmyadmin
+   → Ir a BD "aurora_ecommerce"
+   → Ver tablas: productos, pedidos, detalles_pedido
+   ```
+
+---
+
+## 🆘 Errores Comunes
+
+### ERROR: "Unable to connect to the database"
+```
+✓ Verifica que MySQL esté en verde en XAMPP
+✓ Verifica puerto 3306 no esté bloqueado
+✓ Reinicia MySQL en XAMPP Control Panel
+```
+
+### ERROR: 404 Not Found
+```
+✓ Verifica ruta: /aurora-ecommerce/ (con barra al final)
+✓ Asegúrate que Apache esté corriendo (en verde)
+✓ Recarga con Ctrl + Shift + R (limpiar caché)
+```
+
+### ERROR: Estilos no aplican
+```
+✓ Abre DevTools (F12) → Network
+✓ Verifica que css/styles.css cargue (status 200)
+✓ Si Tailwind CDN no carga, busca "Blocked by CORS"
+```
+
+### ERROR: Carrito vacío después de recargar
+```
+✓ Abre DevTools (F12) → Application → Local Storage
+✓ Busca "aurora_cart"
+✓ Si no existe, el navegador no guarda localStorage
+✓ Solución: Desactiva modo privado/incógnito
+```
+
+---
+
+## 🌐 URLs Importantes
+
+| URL | Descripción |
+|-----|------------|
+| `http://localhost/aurora-ecommerce/` | Página Principal |
+| `http://localhost/phpmyadmin` | Gestionar BD |
+| `http://localhost/aurora-ecommerce/api/get_products.php` | API Productos |
+| `http://localhost/aurora-ecommerce/api/create_order.php` | API Órdenes (POST) |
+
+---
+
+## 📊 Órdenes en Base de Datos
+
+Una vez que creates una orden desde el sitio:
+
+1. Abre **phpMyAdmin**: `http://localhost/phpmyadmin`
+2. Selecciona BD: **aurora_ecommerce**
+3. Ir a tabla: **pedidos**
+4. Verás tu pedido con:
+   - Nombre cliente
+   - Email
+   - Teléfono
+   - Dirección
+   - Total
+   - Estado (pendiente)
+   - Fecha
+
+5. Ir a tabla: **detalles_pedido**
+   - Verás los items de cada pedido
+   - Cantidad × Precio unitario
+
+---
+
+## 💾 Backup de Base de Datos
+
+```bash
+# Exportar (backup)
+mysqldump -u root aurora_ecommerce > backup_aurora.sql
+
+# Restaurar
+mysql -u root aurora_ecommerce < backup_aurora.sql
+```
+
+---
+
+## 🚀 Deployar a Servidor Real
+
+Para subir a un servidor en internet (HostGator, GoDaddy, etc.):
+
+1. **FTP**: Sube todos los archivos a `public_html`
+2. **phpMyAdmin Hosting**: Importa `database.sql`
+3. **Edita `config/conexion.php`**:
+   ```php
+   define('DB_HOST', 'tu-host.com');
+   define('DB_USER', 'usuario_cpanel');
+   define('DB_PASS', 'tu_contraseña');
+   define('DB_NAME', 'aurora_ecommerce');
+   ```
+4. **Accede**: `https://tudominio.com/aurora-ecommerce/`
+
+---
+
+## 📱 Testing Responsivo
+
+Abre DevTools (F12) y activa modo móvil:
+
+```
+Viewport Sizes:
+- iPhone SE: 375 × 667
+- iPhone 12: 390 × 844
+- iPad: 768 × 1024
+- Desktop: 1920 × 1080
+```
+
+La app es **mobile-first** y se adapta a todos los tamaños.
+
+---
+
+## 🎯 Próximos Pasos
+
+1. ✅ Instala y accede a la página
+2. ✅ Prueba agregar productos al carrito
+3. ✅ Completa un pedido de prueba
+4. ✅ Verifica en phpMyAdmin que se creó
+5. 🎨 Personaliza colores en `config/` (opcional)
+6. 📧 Integra email con PHPMailer (extensible)
+
+---
+
+**¡Listo para vender tus tesoros artesanales! 🌸**

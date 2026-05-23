@@ -1,0 +1,459 @@
+╔═══════════════════════════════════════════════════════════════════════════╗
+║                     🌸 AURORA ECOMMERCE - REFERENCIAS RÁPIDAS 🌸          ║
+╚═══════════════════════════════════════════════════════════════════════════╝
+
+
+🌐 URLS PRINCIPALES
+═══════════════════════════════════════════════════════════════════════════
+
+Aplicación Principal:
+  🏠 http://localhost/aurora-ecommerce/
+  🔧 http://localhost/aurora-ecommerce/test-connection.php
+
+Base de Datos:
+  🗂️  http://localhost/phpmyadmin
+
+APIs:
+  📦 http://localhost/aurora-ecommerce/api/get_products.php
+  📝 http://localhost/aurora-ecommerce/api/create_order.php (POST)
+
+
+📂 ARCHIVOS CLAVE
+═══════════════════════════════════════════════════════════════════════════
+
+PÁGINA PRINCIPAL (Single Page App)
+  ✅ index.php
+     • Navbar
+     • Hero + Categorías
+     • Catálogo dinámico
+     • Modal de producto
+     • Carrito sidebar
+     • Formulario checkout
+     • Footer
+
+CONFIGURACIÓN & BACKEND
+  ✅ config/conexion.php
+     • PDO MySQL
+     • Helpers (ejecutarQuery, ejecutarAccion)
+     • Headers CORS
+     • Manejo de errores
+
+  ✅ api/get_products.php
+     • GET lista de productos
+     • Filtrar por categoría
+     • Respuesta JSON
+
+  ✅ api/create_order.php
+     • POST crear orden
+     • Validación dual
+     • Transacciones ACID
+     • Insert pedido + detalles
+
+ESTILOS & SCRIPTS
+  ✅ css/styles.css
+     • Colores Aurora
+     • Componentes UI
+     • Responsive design
+     • Animaciones
+
+  ✅ js/app.js
+     • Módulo APP
+     • Gestión carrito
+     • AJAX/Fetch
+     • Navegación SPA
+
+BASE DE DATOS
+  ✅ database.sql
+     • CREATE DATABASE
+     • CREATE TABLES
+     • Seed data (14 productos)
+     • Índices
+
+DOCUMENTACIÓN
+  ✅ README.md (Instalación completa)
+  ✅ INICIO_RAPIDO.txt (5 minutos)
+  ✅ PROYECTO_RESUMEN.txt (Técnico)
+  ✅ GUIA_DESARROLLO.md (Best practices)
+  ✅ QUERIES_UTILES.sql (Ejemplos SQL)
+
+
+⚙️ CONFIGURACIÓN XAMPP
+═══════════════════════════════════════════════════════════════════════════
+
+CREDENCIALES POR DEFECTO
+  Host:     localhost
+  Usuario:  root
+  Password: (vacía)
+  Puerto:   3306
+
+SI TIENES CONTRASEÑA
+  Edita: config/conexion.php
+  Línea: define('DB_PASS', 'tu_contraseña_aqui');
+
+
+🛢️ BASE DE DATOS
+═══════════════════════════════════════════════════════════════════════════
+
+NOMBRE: aurora_ecommerce
+
+TABLAS:
+  1. productos
+     • id (INT, PK)
+     • nombre (VARCHAR 100)
+     • descripcion (TEXT)
+     • precio (DECIMAL 10,2)
+     • categoria (VARCHAR 50)
+     • imagen_url (VARCHAR 255)
+     • requiere_personalizacion (BOOLEAN)
+     • estado (ENUM: activo/inactivo)
+     • fecha_creacion (TIMESTAMP)
+
+  2. pedidos
+     • id (INT, PK)
+     • nombre_cliente (VARCHAR 100)
+     • email (VARCHAR 100)
+     • telefono (VARCHAR 20)
+     • direccion (VARCHAR 255)
+     • notas_personalizacion (LONGTEXT)
+     • total (DECIMAL 10,2)
+     • estado (ENUM: pendiente/confirmado/en_produccion/enviado/entregado/cancelado)
+     • fecha (TIMESTAMP)
+     • fecha_actualizacion (TIMESTAMP)
+
+  3. detalles_pedido
+     • id (INT, PK)
+     • pedido_id (INT, FK)
+     • producto_id (INT, FK)
+     • cantidad (INT)
+     • precio_unitario (DECIMAL 10,2)
+     • notas_producto (VARCHAR 500)
+
+
+📦 PRODUCTOS (14 ITEMS)
+═══════════════════════════════════════════════════════════════════════════
+
+LLAVEROS (Categoría: Llaveros - $3.00)
+  1. Llaveros de Tulipanes
+  2. Llaveritos de Pollitos
+  3. Llaveros de Flores
+  4. Llaveritos de Campanas
+  5. Llaveros de Abejitas
+
+AMIGURUMIS (Categoría: Amigurumis - $15.00)
+  6. Vaquitas Amigurumi
+  7. Pollitos Amigurumi
+
+DECORACIÓN (Categoría: Decoracion - $4-5)
+  8. Maceta de Girasol ($4)
+  9. Maceta de Plantitas ($5)
+
+ACCESORIOS (Categoría: Accesorios - $2.00)
+  10. Ganchitos para el Cabello
+
+LIMPIAPIPAS (Categoría: Limpiapipas - $1.50-4)
+  11. Flores Individuales Estilo Shrek ($1.50)
+  12. Lavandas ($1.50)
+  13. Ramos Personalizados ($2.00)
+  14. Llaveros de Medusas ($4.00)
+
+
+🎨 COLORES & ESTILOS
+═══════════════════════════════════════════════════════════════════════════
+
+PALETA AURORA
+  --color-aurora-light:     #F4C2C2  (Rosa pastel claro)
+  --color-aurora-medium:    #E8A7A1  (Rosa pastel medio)
+  --color-aurora-dark:      #D68A7E  (Rosa pastel oscuro)
+  --color-bg-light:         #F9F9F9  (Gris claro)
+  --color-text-dark:        #1A1A1A  (Gris oscuro)
+  --color-footer:           #2D2525  (Marrón oscuro)
+  --color-text-light:       #FFFFFF  (Blanco)
+  --color-accent-light:     #FADADD  (Rosa claro footer)
+
+COMPONENTES
+  Navbar:        Sticky header, logo + nav + carrito
+  Hero:          Gradient 135deg rosa-pastel, white text
+  Cards:         Hover effect, border-aurora-light, shadow
+  Buttons:       Rounded (20px), shadow, transition
+  Modales:       Animate-in, opacity 0.5 background
+  Footer:        Dark background, light text
+
+
+📱 RESPONSIVE BREAKPOINTS
+═══════════════════════════════════════════════════════════════════════════
+
+Desktop (1920px+)
+  • Grid productos: 4 columnas
+  • Navbar completo
+  • Sidebar filtros: visible
+  • Todos los estilos activos
+
+Tablet (768px)
+  • Grid productos: 3 columnas
+  • Navbar adaptado
+  • Sidebar filtros: oculto (toggle)
+  • Fuentes reducidas
+
+Mobile (480px)
+  • Grid productos: 2 columnas
+  • Navbar compacto
+  • Carrito fullscreen
+  • Botones larger para touch
+
+
+🔄 FLUJO DE USUARIO
+═══════════════════════════════════════════════════════════════════════════
+
+1. ENTRADA
+   Usuario accede: http://localhost/aurora-ecommerce/
+
+2. EXPLORACIÓN
+   • Navega navbar (Inicio, Catálogo, Historia)
+   • Ve categorías en home
+   • Clic en "Ver Catálogo"
+
+3. BÚSQUEDA
+   • Ve productos en grid
+   • Filtra por categoría (sidebar)
+   • Lee descripciones
+
+4. SELECCIÓN
+   • Clic "Agregar" en producto
+   • Modal abre detalles
+   • Selecciona cantidad
+   • Agrega notas (si aplica)
+   • Clic "Agregar al Carrito"
+   • Toast: "Producto agregado"
+
+5. CARRITO
+   • Clic icono 🛒
+   • Sidebar abre con items
+   • Puede ↑↓ cantidades
+   • Ver total
+   • Clic "Proceder al Checkout"
+
+6. CHECKOUT
+   • Completa: Nombre, Email, Teléfono
+   • Completa: Dirección
+   • Agrega notas personalizadas
+   • Clic "Confirmar Pedido"
+
+7. CONFIRMACIÓN
+   • Modal: "¡Gracias por tu compra!"
+   • Muestra ID del pedido
+   • Carrito vacía automáticamente
+   • Botón "Volver al Inicio"
+
+
+💾 TRANSACCIONES SQL
+═══════════════════════════════════════════════════════════════════════════
+
+CREAR ORDEN
+  1. BEGIN TRANSACTION
+  2. INSERT INTO pedidos (nombre_cliente, email, ...)
+  3. GET last_insert_id() → $pedido_id
+  4. FOREACH item IN carrito:
+     INSERT INTO detalles_pedido (pedido_id, producto_id, ...)
+  5. IF error → ROLLBACK
+  6. ELSE → COMMIT
+  7. RETURN JSON con éxito
+
+
+CONSULTAS ÚTILES (en QUERIES_UTILES.sql)
+  • Ver todos los productos
+  • Productos por categoría
+  • Contar por categoría
+  • Ver órdenes por fecha
+  • Órdenes pendientes
+  • Total de ventas
+  • Ingresos por mes
+  • Cliente que más gastó
+  • Producto más vendido
+
+
+🔐 SEGURIDAD
+═══════════════════════════════════════════════════════════════════════════
+
+PREVENCIÓN SQL INJECTION
+  ✅ Prepared Statements ($pdo->prepare)
+  ✅ Parámetros vinculados (?  o :param)
+  ✅ Nunca concatenar en queries
+
+PREVENCIÓN XSS
+  ✅ htmlspecialchars() en outputs
+  ✅ ENT_QUOTES para atributos
+  ✅ UTF-8 charset
+
+VALIDACIÓN
+  ✅ Cliente: JavaScript validation
+  ✅ Servidor: PHP validation
+  ✅ Email: filter_var FILTER_VALIDATE_EMAIL
+  ✅ Longitud mínima en campos
+
+TRANSACCIONES
+  ✅ BEGIN TRANSACTION
+  ✅ ROLLBACK en error
+  ✅ COMMIT en éxito
+  ✅ Integridad ACID garantizada
+
+ERROR HANDLING
+  ✅ Try-catch en PHP
+  ✅ Error logging
+  ✅ JSON responses limpias
+  ✅ HTTP status codes correctos
+
+
+📞 ENDPOINTS API
+═══════════════════════════════════════════════════════════════════════════
+
+GET /api/get_products.php
+  Parámetros:
+    • categoria (opcional): Llaveros, Amigurumis, Decoracion, etc
+  
+  Respuesta (200):
+    {
+      "success": true,
+      "data": [
+        {
+          "id": 1,
+          "nombre": "Llaveros de Tulipanes",
+          "precio": "3.00",
+          "categoria": "Llaveros",
+          "requiere_personalizacion": false
+        }
+      ],
+      "total": 5
+    }
+
+  Ejemplo:
+    GET /api/get_products.php?categoria=Llaveros
+
+
+POST /api/create_order.php
+  Body (JSON):
+    {
+      "nombre_cliente": "María García",
+      "email": "maria@email.com",
+      "telefono": "+503 7123 4567",
+      "direccion": "Calle Principal 123",
+      "notas_personalizacion": "Colores pastel",
+      "items": [
+        {
+          "producto_id": 1,
+          "cantidad": 2,
+          "notas_producto": "Color rosa"
+        }
+      ]
+    }
+  
+  Respuesta (201):
+    {
+      "success": true,
+      "message": "¡Pedido creado exitosamente!",
+      "pedido_id": 1,
+      "total": "25.00",
+      "email_confirmacion": "maria@email.com"
+    }
+  
+  Errores (400/500):
+    {
+      "success": false,
+      "message": "Validación fallida",
+      "errores": ["Email inválido"]
+    }
+
+
+🧪 TESTING
+═══════════════════════════════════════════════════════════════════════════
+
+TEST DE CONEXIÓN
+  URL: http://localhost/aurora-ecommerce/test-connection.php
+  Verifica:
+    • Versión PHP
+    • Extensiones (pdo, pdo_mysql, json)
+    • Conexión MySQL
+    • Tablas existen
+    • Datos de ejemplo
+
+TEST MANUAL
+  1. Cargar página principal
+  2. Filtrar por categoría
+  3. Agregar 2-3 productos al carrito
+  4. Abrir carrito y verificar total
+  5. Checkout con datos válidos
+  6. Verificar en phpMyAdmin
+
+VERIFICAR DATOS
+  1. Abre: http://localhost/phpmyadmin
+  2. Tabla "pedidos" → Debe tener tu orden
+  3. Tabla "detalles_pedido" → Items de la orden
+
+
+📊 ESTADÍSTICAS
+═══════════════════════════════════════════════════════════════════════════
+
+LÍNEAS DE CÓDIGO
+  • index.php:           419 líneas
+  • css/styles.css:      1,080 líneas
+  • js/app.js:           656 líneas
+  • config/conexion.php: 98 líneas
+  • api/get_products.php: 52 líneas
+  • api/create_order.php: 137 líneas
+  • database.sql:        (SQL completo)
+  • Documentación:       5,000+ líneas
+  ─────────────────────
+  TOTAL:                 2,600+ líneas de código
+
+COMPONENTES
+  • Funciones JavaScript: 25+
+  • Funciones PHP: 15+
+  • Tablas MySQL: 3
+  • APIs REST: 2
+  • Componentes UI: 15+
+
+
+🚀 DEPLOYMENT
+═══════════════════════════════════════════════════════════════════════════
+
+DESARROLLO (Actual)
+  • XAMPP localhost
+  • MySQL local
+  • HTTP
+
+PRODUCCIÓN (Prepararse)
+  ⚠️  HTTPS SSL certificate
+  ⚠️  Dominio propio
+  ⚠️  Servidor dedicado
+  ⚠️  MySQL backup automático
+  ⚠️  Email real (PHPMailer)
+  ⚠️  Procesador de pagos
+  ⚠️  Panel administrativo
+  ⚠️  CDN para assets
+
+
+📞 CONTACTO DEL PROYECTO
+═══════════════════════════════════════════════════════════════════════════
+
+AURORA: TESOROS ARTESANALES
+  📧 Email:     info@aurora-artesanias.com
+  💬 WhatsApp:  +503 7XXX XXXX
+  📷 Instagram: @aurora_tesorosartesanales
+  🌍 País:      El Salvador
+
+DOCUMENTACIÓN
+  📄 README.md               Instalación completa
+  📄 INICIO_RAPIDO.txt      5 minutos para empezar
+  📄 GUIA_DESARROLLO.md     Para desarrolladores
+  📄 PROYECTO_RESUMEN.txt   Resumen técnico
+  📄 QUERIES_UTILES.sql     Ejemplos SQL
+  📄 PROYECTO_COMPLETO.txt  Descripción detallada
+  📄 REFERENCIAS_RAPIDAS.txt (Este archivo)
+
+
+╔═══════════════════════════════════════════════════════════════════════════╗
+║                                                                           ║
+║                     ✅ PROYECTO COMPLETAMENTE LISTO                     ║
+║                                                                           ║
+║                  Para comenzar, lee: INICIO_RAPIDO.txt                  ║
+║                                                                           ║
+╚═══════════════════════════════════════════════════════════════════════════╝

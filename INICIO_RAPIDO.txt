@@ -1,0 +1,136 @@
+🚀 AURORA ECOMMERCE - INICIO RÁPIDO EN 5 MINUTOS
+═══════════════════════════════════════════════════════════════
+
+PASO 1: COPIAR ARCHIVOS
+───────────────────────
+Copia toda la carpeta "aurora-ecommerce" a:
+
+📍 Windows:
+   C:\xampp\htdocs\aurora-ecommerce\
+
+📍 Linux:
+   /var/www/html/aurora-ecommerce/
+
+📍 macOS:
+   /Applications/XAMPP/xamppfiles/htdocs/aurora-ecommerce/
+
+
+PASO 2: INICIAR XAMPP
+─────────────────────
+1. Abre XAMPP Control Panel
+2. Haz clic en START en Apache ✓
+3. Haz clic en START en MySQL ✓
+
+
+PASO 3: CREAR BASE DE DATOS
+────────────────────────────
+Opción A (Recomendado - Gráfico):
+1. Abre: http://localhost/phpmyadmin
+2. Clic en "Crear una base de datos"
+3. Nombre: aurora_ecommerce
+4. Cotejamiento: utf8mb4_unicode_ci
+5. Clic en CREAR
+
+6. Selecciona aurora_ecommerce
+7. Clic en "Importar"
+8. Selecciona archivo: database.sql
+9. Clic en EJECUTAR
+
+Opción B (Terminal):
+   mysql -u root < database.sql
+
+
+PASO 4: VERIFICAR INSTALACIÓN
+──────────────────────────────
+1. Abre navegador
+2. Ve a: http://localhost/aurora-ecommerce/test-connection.php
+3. Deberías ver ✅ en todo
+
+
+PASO 5: ACCEDER A LA TIENDA
+────────────────────────────
+Abre: http://localhost/aurora-ecommerce/
+
+¡Listo! 🎉
+
+
+PRUEBAS RÁPIDAS
+═══════════════
+
+✅ Ver Productos:
+   Haz clic en "Catálogo"
+
+✅ Agregar al Carrito:
+   Selecciona producto → Clic "Agregar"
+
+✅ Ver Carrito:
+   Haz clic en icono 🛒
+
+✅ Crear Pedido:
+   Clic "Proceder al Checkout" → Completa datos → Confirmar
+
+
+SI HAY ERRORES
+══════════════
+
+❌ "Cannot connect to database"
+   → Verifica que MySQL esté en VERDE en XAMPP
+   → Recarga la página
+
+❌ "Página no encontrada"
+   → Verifica URL: http://localhost/aurora-ecommerce/
+   → Apache debe estar en VERDE
+
+❌ "Estilos no se ven"
+   → Presiona Ctrl + Shift + R (limpiar caché)
+
+❌ "Carrito vacío al recargar"
+   → Desactiva modo incógnito del navegador
+
+
+ARCHIVOS IMPORTANTES
+════════════════════
+
+📄 index.php              → Página principal
+📄 config/conexion.php    → Configuración BD (editar si hay error)
+📄 database.sql           → Datos iniciales
+📄 api/get_products.php   → API de productos
+📄 api/create_order.php   → API de órdenes
+📄 css/styles.css         → Estilos
+📄 js/app.js              → Lógica
+
+
+PHPMYADMIN - VER DATOS
+══════════════════════
+
+1. Abre: http://localhost/phpmyadmin
+2. Selecciona BD: aurora_ecommerce
+3. Tablas:
+   - productos: Ve los 14 items
+   - pedidos: Verás tus órdenes aquí
+   - detalles_pedido: Items de cada orden
+
+
+CONTACTO Y SOPORTE
+══════════════════
+
+Si necesitas ayuda:
+📧 Email: info@aurora-artesanias.com
+💬 WhatsApp: +503 7XXX XXXX
+📷 Instagram: @aurora_tesorosartesanales
+
+
+DOCUMENTACIÓN COMPLETA
+══════════════════════
+
+Lee estos archivos para aprender más:
+
+→ README.md              Instalación y características
+→ GUIA_DESARROLLO.md     Best practices y extensiones
+→ QUERIES_UTILES.sql     Ejemplos de consultas útiles
+→ PROYECTO_RESUMEN.txt   Resumen técnico completo
+
+
+¡BIENVENIDO A AURORA! 🌸
+
+═══════════════════════════════════════════════════════════════
